@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feliz Cumpleaños - Eras Tour Style</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700;6..96,900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-1: #f6eef5;
+            --bg-2: #f8f4ef;
+            --bg-3: #ebe5f1;
+            --bg-4: #e8ecf5;
+            --text: #221b1f;
+            --panel: rgba(255, 255, 255, 0.86);
+            --panel-dark: rgba(29, 23, 32, 0.92);
+            --border: rgba(0, 0, 0, 0.9);
+            --white: #ffffff;
+            --player-accent-1: rgba(208, 225, 203, 0.95);
+            --player-accent-2: rgba(230, 190, 220, 0.95);
+            --player-accent-3: rgba(191, 232, 248, 0.95);
+            --shadow-xl: 0 30px 80px rgba(44, 26, 44, 0.12);
+            --shadow-dark: 0 20px 60px rgba(29, 23, 32, 0.32);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Inter", system-ui, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top, var(--bg-1) 0%, var(--bg-2) 30%, var(--bg-3) 62%, var(--bg-4) 100%);
+            padding: 40px 16px 180px;
+        }
+
+        .page {
+            width: min(1200px, 100%);
+            margin: 0 auto 40px;
+            display: grid;
+            gap: 28px;
+        }
+
+        .poster-shell,
+        .message-section,
+        .surprise-section {
+            background: var(--panel);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            backdrop-filter: blur(12px);
+            padding: 20px;
+        }
+
+        .poster-inner {
+            border: 1.5px solid var(--border);
+            background: white;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .poster-grid {
+            display: grid;
+            gap: 8px;
+            grid-template-columns: 1fr 0.95fr 0.95fr 1fr;
+            grid-template-rows: repeat(4, minmax(130px, 1fr));
+            grid-template-areas:
+                "a b b c"
+                "d e e f"
+                "g e e h"
+                "i e e j";
+        }
+
+        .frame {
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+            border: 1px solid rgba(0, 0, 0, 0.85);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            isolation: isolate;
+        }
+
+        .frame.center {
+            min-height: 430px;
+        }
+
+        .frame::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.18), transparent 34%, transparent);
+            z-index: 1;
+        }
+
+        .frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.08);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+
+        .frame:hover::after {
+            opacity: 1;
+        }
+
+        .frame-zoom {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            animation: slowZoom 7s ease-in-out infinite;
+        }
+
+        .frame.center .frame-zoom {
+            animation-duration: 8.5s;
+        }
+
+        .sparkle {
+            position: absolute;
+            z-index: 4;
+            color: rgba(255, 255, 255, 0.95);
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
+            pointer-events: none;
+            opacity: 0.15;
+            transform-origin: center;
+        }
+
+        .sparkle svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sparkle.twinkle {
+            animation: sparkleTwinkle 2.8s ease-in-out infinite;
+        }
+
+        .sparkle.float {
+            animation: sparkleFloat 3.2s ease-in-out infinite;
+        }
+
+        .sparkle.pulse {
+            animation: sparklePulse 2.4s ease-in-out infinite;
+        }
+
+        .sparkle.orbit-star {
+            animation: sparkleOrbitStar 3s ease-in-out infinite;
+        }
+
+        .effect-shimmer,
+        .effect-halo,
+        .effect-border,
+        .effect-starburst,
+        .effect-mist,
+        .effect-orbit,
+        .effect-center-aura,
+        .effect-center-sheen,
+        .rain-line {
+            position: absolute;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .effect-shimmer {
+            inset: 0;
+            left: -30%;
+            width: 34%;
+            transform: rotate(12deg);
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.7), transparent);
+            filter: blur(8px);
+            animation: shimmerSlide 2.8s ease-in-out infinite;
+        }
+
+        .effect-halo {
+            inset: -10%;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            filter: blur(32px);
+            animation: haloPulse 4s ease-in-out infinite;
+        }
+
+        .effect-border {
+            inset: 0;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 8px;
+            animation: borderPulse 2.4s ease-in-out infinite;
+        }
+
+        .effect-starburst {
+            left: 50%;
+            top: 50%;
+            width: 110px;
+            height: 110px;
+            transform: translate(-50%, -50%);
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.10) 35%, transparent 70%);
+            animation: starburstSpin 5.5s linear infinite;
+        }
+
+        .effect-mist {
+            inset: 0;
+            background:
+                radial-gradient(circle at 25% 30%, rgba(255, 255, 255, 0.42), transparent 35%),
+                radial-gradient(circle at 75% 70%, rgba(255, 255, 255, 0.25), transparent 30%);
+            animation: mistMove 4.8s ease-in-out infinite;
+        }
+
+        .effect-orbit {
+            left: 50%;
+            top: 50%;
+            width: 70%;
+            height: 70%;
+            transform: translate(-50%, -50%);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            animation: orbitSpin 12s linear infinite;
+        }
+
+        .effect-center-aura {
+            inset: 8%;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 35%, transparent 68%);
+            filter: blur(18px);
+            animation: centerAura 4.6s ease-in-out infinite;
+        }
+
+        .effect-center-sheen {
+            top: 30%;
+            left: -20%;
+            right: -20%;
+            height: 84px;
+            transform: rotate(-16deg);
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
+            filter: blur(14px);
+            animation: centerSheen 5.5s ease-in-out infinite;
+        }
+
+        .rain-line {
+            top: -15%;
+            width: 2px;
+            height: 56px;
+            border-radius: 999px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+            filter: blur(1px);
+            animation: rainFall 1.8s linear infinite;
+        }
+
+        .title-block {
+            padding: 28px 4px 6px;
+            text-align: center;
+        }
+
+        .eras-title {
+            margin: 0;
+            font-family: "Bodoni Moda", "Didot", "Times New Roman", serif;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            font-weight: 900;
+            line-height: 0.9;
+            letter-spacing: -0.06em;
+            text-transform: uppercase;
+        }
+
+        .message-section {
+            display: grid;
+            gap: 18px;
+        }
+
+        .section-title {
+            margin: 0;
+            color: rgba(0, 0, 0, 0.55);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+        }
+
+        .section-kicker {
+            margin: 6px 0 0;
+            font-family: "Bodoni Moda", "Didot", serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            line-height: 0.95;
+            text-transform: uppercase;
+            padding-bottom: 20px;
+        }
+
+        .section-description {
+            margin: 0;
+            color: rgba(0, 0, 0, 0.68);
+            line-height: 1.6;
+            max-width: 760px;
+        }
+
+
+        .message-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .surprise-btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 14px 22px;
+            font: inherit;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text);
+            background: linear-gradient(135deg, rgba(208, 225, 203, 0.98), rgba(230, 190, 220, 0.95), rgba(191, 232, 248, 0.95));
+            box-shadow: 0 10px 24px rgba(113, 86, 109, 0.16);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 28px rgba(113, 86, 109, 0.22);
+        }
+
+        .action-note {
+            color: rgba(0, 0, 0, 0.58);
+            font-size: 0.92rem;
+        }
+
+        .surprise-section {
+            display: none;
+            gap: 16px;
+        }
+
+        .surprise-section.is-visible {
+            display: grid;
+            animation: revealSurprise 0.7s ease;
+        }
+
+        .surprise-photo {
+            width: 100%;
+            min-height: 360px;
+            border: 1.5px solid rgba(0, 0, 0, 0.85);
+            border-radius: 24px;
+            background:
+                linear-gradient(rgba(241, 202, 222, 0.28), rgba(241, 202, 222, 0.28)),
+                url('/images/sorpresa.jpg'),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(215, 198, 214, 0.72));
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        }
+
+        .surprise-photo::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.34), transparent 22%),
+                radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.26), transparent 18%),
+                radial-gradient(circle at 40% 80%, rgba(255, 255, 255, 0.22), transparent 18%);
+            animation: mistMove 6s ease-in-out infinite;
+        }
+
+        .surprise-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+        }
+
+        .surprise-caption {
+            margin: 0;
+            color: rgba(0, 0, 0, 0.66);
+            line-height: 1.55;
+        }
+
+        .floating-player {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            width: min(1080px, calc(100vw - 24px));
+            z-index: 50;
+            background: var(--panel-dark);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            box-shadow: var(--shadow-dark);
+            backdrop-filter: blur(20px);
+            padding: 16px 18px;
+            color: white;
+        }
+
+        .player-grid {
+            display: grid;
+            gap: 16px;
+            align-items: center;
+            grid-template-columns: auto 1fr auto;
+        }
+
+        .player-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .album-art {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(208, 225, 203, 0.9), rgba(230, 190, 220, 0.85), rgba(191, 232, 248, 0.85));
+            box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.25);
+            flex: 0 0 auto;
+        }
+
+        .album-art svg {
+            width: 28px;
+            height: 28px;
+            color: var(--text);
+        }
+
+        .player-kicker {
+            margin: 0 0 4px;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+        }
+
+        .player-title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .player-note {
+            margin: 4px 0 0;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.9rem;
+        }
+
+        .player-center {
+            display: grid;
+            gap: 10px;
+        }
+
+        .range {
+            width: 100%;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .range::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--player-accent-1), var(--player-accent-2), var(--player-accent-3));
+        }
+
+        .range::-webkit-slider-thumb {
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            margin-top: -4px;
+            border-radius: 999px;
+            background: white;
+            border: 2px solid var(--text);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+        }
+
+        .range::-moz-range-track {
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--player-accent-1), var(--player-accent-2), var(--player-accent-3));
+        }
+
+        .range::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 999px;
+            background: white;
+            border: 2px solid var(--text);
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .player-right {
+            display: grid;
+            gap: 14px;
+            justify-items: center
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            width: 46px;
+            height: 46px;
+            border-radius: 999px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .play-btn {
+            background: white;
+            color: var(--text);
+        }
+
+        .play-btn:hover {
+            background: white;
+        }
+
+
+        @keyframes slowZoom {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes sparkleTwinkle {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(0.65) rotate(0deg) translateY(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.25) rotate(45deg) translateY(-2px);
+            }
+        }
+
+        @keyframes sparkleFloat {
+
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(0.75) translateY(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.15) translateY(-8px);
+            }
+        }
+
+        @keyframes sparklePulse {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.7);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes sparkleOrbitStar {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.75) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.15) rotate(90deg);
+            }
+        }
+
+        @keyframes shimmerSlide {
+            0% {
+                transform: translateX(0) rotate(12deg);
+            }
+
+            100% {
+                transform: translateX(360%) rotate(12deg);
+            }
+        }
+
+        @keyframes haloPulse {
+
+            0%,
+            100% {
+                opacity: 0.12;
+                transform: scale(0.9);
+            }
+
+            50% {
+                opacity: 0.34;
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes borderPulse {
+
+            0%,
+            100% {
+                opacity: 0.35;
+                transform: scale(0.985);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes starburstSpin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(0.9);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) rotate(180deg) scale(1.12);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg) scale(0.92);
+            }
+        }
+
+        @keyframes mistMove {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes orbitSpin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        @keyframes centerAura {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.96);
+            }
+
+            50% {
+                opacity: 0.42;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes centerSheen {
+
+            0%,
+            100% {
+                opacity: 0.18;
+                transform: translateX(-8%) rotate(-16deg);
+            }
+
+            50% {
+                opacity: 0.42;
+                transform: translateX(12%) rotate(-16deg);
+            }
+        }
+
+        @keyframes rainFall {
+            0% {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+
+            35% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(150px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes revealSurprise {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 920px) {
+            .player-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 24px 12px 205px;
+            }
+
+            .poster-shell,
+            .message-section,
+            .surprise-section {
+                padding: 14px;
+            }
+
+            .poster-inner {
+                padding: 8px;
+            }
+
+            .poster-grid {
+                gap: 6px;
+                grid-template-rows: repeat(4, minmax(90px, 1fr));
+            }
+
+            .frame {
+                min-height: 110px;
+            }
+
+            .frame.center {
+                min-height: 290px;
+            }
+
+            .title-subtitle {
+                font-size: 0.76rem;
+            }
+
+            .surprise-photo {
+                min-height: 250px;
+            }
+
+            .floating-player {
+                bottom: 10px;
+                width: calc(100vw - 16px);
+                padding: 14px;
+                border-radius: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+        <section class="poster-shell">
+            <div class="poster-inner">
+                <div class="poster-grid" id="posterGrid"></div>
+            </div>
+
+            <div class="title-block">
+                <h1 class="eras-title">Feliz Cumpleaños</h1>
+            </div>
+        </section>
+
+        <section class="message-section">
+            <p class="section-description">
+                También quería hacer mi momento cringe haciendo esto super improvisado para felicitarte y así, aunque
+                apenas tuviera suficientes fotos para poder hacer esto jajajaja
+            </p>
+            <p class="section-description">
+                Nomás quería desearte lo mejor en tu día (aunque esto vaya un poco tarde... sorry...).
+                Sabes que te amo mucho y que el verte crecer a lo largo de los años ha sido muy bonito y eres una persona muy especial para mí
+                ¡Feliz cumpleaños, Chechi!
+            </p>
+
+            <p class="section-description">
+                Y weno para revelar la sorpresita solo debes puchar la canción y maso sabrás para dónde va
+            </p>
+            <div class="message-actions">
+                <button class="surprise-btn" id="showSurpriseBtn" type="button">Mientras uno está vivo...</button>
+            </div>
+        </section>
+
+        <section class="surprise-section" id="surpriseSection">
+            <div>
+                <p class="section-kicker">¡Sorpresa!</p>
+                <h2 class="section-title">Está hecha con IA y fue lo mejor que pude conseguir que saliera, pero la
+                    intención es lo que cuenta jaja</h2>
+            </div>
+            <div class="surprise-photo" id="surprisePhoto">
+                <img src="/images/wa.png" alt="" srcset="">
+            </div>
+
+        </section>
+    </main>
+
+    <section class="floating-player">
+        <div class="player-grid">
+            <div class="player-left">
+                <div class="album-art" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="player-title" id="songTitle">Tu canción especial</h2>
+                </div>
+            </div>
+
+            <div class="player-center">
+                <input id="progress" class="range" type="range" min="0" max="0" step="0.1" value="0">
+                <div class="time-row">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <div class="controls">
+                    <button class="icon-btn play-btn" id="playBtn" type="button" aria-label="Reproducir o pausar">
+                        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <audio id="birthdayAudio" src="/music/ophelia.mp3" preload="metadata"></audio>
+    </section>
+
+    <script>
+        const frames = [
+            {
+                id: "fearless-left-top",
+                image: "/images/0.jpeg",
+                tint: "rgba(208, 225, 203, 0.55)",
+                area: "a",
+                effect: "twinkle",
+            },
+            {
+                id: "gold-top-center",
+                image: "/images/1.jpeg",
+                tint: "rgba(201, 170, 113, 0.5)",
+                area: "b",
+                effect: "shimmer",
+            },
+            {
+                id: "speak-now-top-right",
+                image: "/images/2.jpeg",
+                tint: "rgba(213, 192, 228, 0.5)",
+                area: "c",
+                effect: "halo",
+            },
+            {
+                id: "red-left-mid",
+                image: "/images/4.jpeg",
+                tint: "rgba(141, 58, 77, 0.48)",
+                area: "d",
+                effect: "pulse",
+            },
+            {
+                id: "center-main",
+                image: "/images/3.jpeg",
+                tint: "rgba(43, 53, 84, 0.28)",
+                area: "e",
+                effect: "centerAura",
+            },
+            {
+                id: "blue-right-mid",
+                image: "/images/5.jpeg",
+                tint: "rgba(191, 232, 248, 0.45)",
+                area: "f",
+                effect: "float",
+            },
+            {
+                id: "rep-left-low",
+                image: "/images/6.jpeg",
+                tint: "rgba(130, 135, 145, 0.34)",
+                area: "g",
+                effect: "starburst",
+            },
+            {
+                id: "lover-right-low",
+                image: "/images/7.jpeg",
+                tint: "rgba(248, 201, 221, 0.5)",
+                area: "h",
+                effect: "rain",
+            },
+            {
+                id: "folklore-left-bottom",
+                image: "/images/8.jpeg",
+                tint: "rgba(236, 232, 228, 0.45)",
+                area: "i",
+                effect: "mist",
+            },
+            {
+                id: "evermore-right-bottom",
+                image: "/images/9.jpeg",
+                tint: "rgba(205, 182, 149, 0.52)",
+                area: "j",
+                effect: "orbit",
+            },
+        ];
+
+        const sparkleSets = {
+            twinkle: [
+                { left: "10%", top: "14%", delay: 0, size: 10, className: "twinkle" },
+                { left: "72%", top: "18%", delay: 0.35, size: 8, className: "twinkle" },
+                { left: "24%", top: "72%", delay: 0.8, size: 9, className: "twinkle" },
+                { left: "80%", top: "70%", delay: 1.2, size: 11, className: "twinkle" },
+            ],
+            halo: [
+                { left: "18%", top: "22%", delay: 0.2, size: 9, className: "pulse" },
+                { left: "78%", top: "48%", delay: 0.7, size: 11, className: "pulse" },
+                { left: "35%", top: "78%", delay: 1.1, size: 8, className: "pulse" },
+            ],
+            pulse: [
+                { left: "16%", top: "18%", delay: 0.15, size: 8, className: "pulse" },
+                { left: "70%", top: "25%", delay: 0.6, size: 10, className: "pulse" },
+                { left: "58%", top: "78%", delay: 1.05, size: 9, className: "pulse" },
+            ],
+            float: [
+                { left: "14%", top: "72%", delay: 0.1, size: 8, className: "float" },
+                { left: "38%", top: "50%", delay: 0.5, size: 10, className: "float" },
+                { left: "78%", top: "68%", delay: 1, size: 8, className: "float" },
+            ],
+            starburst: [
+                { left: "28%", top: "22%", delay: 0.3, size: 10, className: "pulse" },
+                { left: "80%", top: "20%", delay: 0.85, size: 8, className: "pulse" },
+                { left: "20%", top: "76%", delay: 1.2, size: 9, className: "pulse" },
+            ],
+            rain: [
+                { left: "18%", top: "16%", delay: 0.1, size: 7, className: "twinkle" },
+                { left: "44%", top: "8%", delay: 0.55, size: 8, className: "twinkle" },
+                { left: "72%", top: "12%", delay: 1.05, size: 9, className: "twinkle" },
+            ],
+            mist: [
+                { left: "18%", top: "22%", delay: 0.2, size: 8, className: "twinkle" },
+                { left: "64%", top: "62%", delay: 0.8, size: 10, className: "twinkle" },
+            ],
+            orbit: [
+                { left: "50%", top: "18%", delay: 0, size: 7, className: "orbit-star" },
+                { left: "78%", top: "52%", delay: 0.6, size: 8, className: "orbit-star" },
+                { left: "26%", top: "72%", delay: 1.2, size: 9, className: "orbit-star" },
+            ],
+            centerAura: [
+                { left: "14%", top: "15%", delay: 0.15, size: 8, className: "twinkle" },
+                { left: "82%", top: "22%", delay: 0.6, size: 9, className: "twinkle" },
+                { left: "20%", top: "78%", delay: 1.1, size: 10, className: "twinkle" },
+                { left: "74%", top: "82%", delay: 1.5, size: 8, className: "twinkle" },
+            ],
+        };
+
+        const posterGrid = document.getElementById("posterGrid");
+        const surpriseSection = document.getElementById("surpriseSection");
+        const showSurpriseBtn = document.getElementById("showSurpriseBtn");
+        const songTitle = document.getElementById("songTitle");
+
+        const mainSong = {
+            title: "Tu canción especial",
+            file: "/music/ophelia.mp3",
+        };
+
+        const surpriseSong = {
+            title: "Canción sorpresa",
+            file: "/music/DtMF.mp3",
+        };
+
+        const sparkleSvg = `
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.5l1.8 5.7 5.7 1.8-5.7 1.8-1.8 5.7-1.8-5.7-5.7-1.8 5.7-1.8L12 2.5zm6.3 12.7.9 2.8 2.8.9-2.8.9-.9 2.8-.9-2.8-2.8-.9 2.8-.9.9-2.8zM5.2 15l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3z"></path>
+      </svg>
+    `;
+
+        function createSparkles(frameEl, effectName) {
+            const sparkles = sparkleSets[effectName] || sparkleSets.twinkle;
+            sparkles.forEach((sparkle) => {
+                const star = document.createElement("div");
+                star.className = `sparkle ${sparkle.className}`;
+                star.style.left = sparkle.left;
+                star.style.top = sparkle.top;
+                star.style.width = `${sparkle.size}px`;
+                star.style.height = `${sparkle.size}px`;
+                star.style.animationDelay = `${sparkle.delay}s`;
+                star.innerHTML = sparkleSvg;
+                frameEl.appendChild(star);
+            });
+        }
+
+        function addEffect(frameEl, effectName) {
+            if (effectName === "shimmer") {
+                const shimmer = document.createElement("div");
+                shimmer.className = "effect-shimmer";
+                frameEl.appendChild(shimmer);
+            }
+
+            if (effectName === "halo") {
+                const halo = document.createElement("div");
+                halo.className = "effect-halo";
+                frameEl.appendChild(halo);
+            }
+
+            if (effectName === "pulse") {
+                const border = document.createElement("div");
+                border.className = "effect-border";
+                frameEl.appendChild(border);
+            }
+
+            if (effectName === "starburst") {
+                const starburst = document.createElement("div");
+                starburst.className = "effect-starburst";
+                frameEl.appendChild(starburst);
+            }
+
+            if (effectName === "mist") {
+                const mist = document.createElement("div");
+                mist.className = "effect-mist";
+                frameEl.appendChild(mist);
+            }
+
+            if (effectName === "orbit") {
+                const orbit = document.createElement("div");
+                orbit.className = "effect-orbit";
+                frameEl.appendChild(orbit);
+            }
+
+            if (effectName === "centerAura") {
+                const aura = document.createElement("div");
+                aura.className = "effect-center-aura";
+                const sheen = document.createElement("div");
+                sheen.className = "effect-center-sheen";
+                frameEl.appendChild(aura);
+                frameEl.appendChild(sheen);
+            }
+
+            if (effectName === "rain") {
+                [15, 32, 49, 66, 83].forEach((left, index) => {
+                    const line = document.createElement("div");
+                    line.className = "rain-line";
+                    line.style.left = `${left}%`;
+                    line.style.animationDelay = `${index * 0.22}s`;
+                    frameEl.appendChild(line);
+                });
+            }
+
+            createSparkles(frameEl, effectName);
+        }
+
+        function renderFrames() {
+            frames.forEach((frame) => {
+                const frameEl = document.createElement("div");
+                frameEl.className = `frame ${frame.area === "e" ? "center" : ""}`;
+                frameEl.style.gridArea = frame.area;
+                frameEl.style.backgroundImage = `linear-gradient(${frame.tint}, ${frame.tint}), url('${frame.image}'), linear-gradient(135deg, rgba(255,255,255,0.65), rgba(191,191,191,0.45))`;
+
+                const zoom = document.createElement("div");
+                zoom.className = "frame-zoom";
+
+                frameEl.appendChild(zoom);
+                addEffect(frameEl, frame.effect);
+                posterGrid.appendChild(frameEl);
+            });
+        }
+
+        renderFrames();
+
+        const audio = document.getElementById("birthdayAudio");
+        const playBtn = document.getElementById("playBtn");
+        const playIcon = document.getElementById("playIcon");
+        const pauseIcon = document.getElementById("pauseIcon");
+        const progress = document.getElementById("progress");
+        const currentTimeLabel = document.getElementById("currentTime");
+        const durationLabel = document.getElementById("duration");
+
+        function formatTime(seconds) {
+            if (!Number.isFinite(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
+            return `${mins}:${secs}`;
+        }
+
+        function updatePlayState(isPlaying) {
+            playIcon.style.display = isPlaying ? "none" : "block";
+            pauseIcon.style.display = isPlaying ? "block" : "none";
+        }
+
+        function updateSongMeta(song) {
+            songTitle.textContent = song.title;
+        }
+
+        async function switchSong(song, autoplay = true) {
+            audio.src = song.file;
+            audio.load();
+            updateSongMeta(song);
+            progress.value = 0;
+            currentTimeLabel.textContent = "0:00";
+            durationLabel.textContent = "0:00";
+
+            if (autoplay) {
+                try {
+                    await audio.play();
+                    updatePlayState(true);
+                } catch (error) {
+                    console.error("No se pudo reproducir la nueva canción:", error);
+                    updatePlayState(false);
+                }
+            } else {
+                updatePlayState(false);
+            }
+        }
+
+        playBtn.addEventListener("click", async () => {
+            try {
+                if (audio.paused) {
+                    await audio.play();
+                    updatePlayState(true);
+                } else {
+                    audio.pause();
+                    updatePlayState(false);
+                }
+            } catch (error) {
+                console.error("No se pudo reproducir el audio:", error);
+            }
+        });
+
+
+        audio.addEventListener("loadedmetadata", () => {
+            progress.max = audio.duration || 0;
+            durationLabel.textContent = formatTime(audio.duration || 0);
+        });
+
+        audio.addEventListener("timeupdate", () => {
+            progress.value = audio.currentTime || 0;
+            currentTimeLabel.textContent = formatTime(audio.currentTime || 0);
+        });
+
+        audio.addEventListener("ended", () => {
+            updatePlayState(false);
+            audio.currentTime = 0;
+            progress.value = 0;
+            currentTimeLabel.textContent = "0:00";
+        });
+
+        progress.addEventListener("input", (event) => {
+            audio.currentTime = Number(event.target.value);
+        });
+
+
+        showSurpriseBtn.addEventListener("click", async () => {
+            surpriseSection.classList.add("is-visible");
+            showSurpriseBtn.textContent = "Uno debe amar lo más que pueda";
+            showSurpriseBtn.disabled = true;
+            showSurpriseBtn.style.opacity = "0.75";
+            showSurpriseBtn.style.cursor = "default";
+            surpriseSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            await switchSong(surpriseSong, true);
+        });
+
+        updateSongMeta(mainSong);
+    </script>
+</body>
+
+</html>
